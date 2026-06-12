@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feira de Benefícios · iFood 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#E8002D;
+  --red-soft:#ff4d6d;
+  --red-pale:#fff5f7;
+  --red-light:#ffe0e6;
+  --ink:#1c1c1e;
+  --ink-2:#3a3a3c;
+  --muted:#8e8e93;
+  --bg:#f5f4f0;
+  --surface:#ffffff;
+  --surface-2:#f9f8f5;
+  --border:#e8e5de;
+  --border-s:#cbd5e1;
+  --green:#10b981;
+  --green-pale:#ecfdf5;
+  --blue:#3b82f6;
+  --blue-pale:#eff6ff;
+  --purple:#8b5cf6;
+  --purple-pale:#f5f3ff;
+  --amber:#f59e0b;
+  --amber-pale:#fffbeb;
+  --r:14px;--rs:8px;
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden}
+
+/* ═══ SCREENS ═══ */
+.screen{display:none}
+.screen.on{display:block}
+
+/* ═══════════════ LOGIN ═══════════════ */
+#s-login{min-height:100vh;display:none;align-items:center;justify-content:center;padding:24px;
+  background:linear-gradient(145deg,#1c1c1e 0%,#2d1a20 100%)}
+#s-login.on{display:flex}
+.lbox{background:#fff;border-radius:22px;padding:40px 36px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.lbox-mark{display:flex;align-items:center;gap:8px;margin-bottom:26px}
+.lbox-dot{width:22px;height:22px;background:var(--red);border-radius:50%}
+.lbox-brand{font-size:13px;font-weight:700;color:var(--ink-2)}
+.lbox h2{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.lbox h2 em{color:var(--red);font-style:normal}
+.lbox p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:26px}
+.lbl-f{font-size:12px;font-weight:600;margin-bottom:5px;color:var(--ink-2)}
+.inp{width:100%;padding:11px 13px;border:1.5px solid var(--border-s);border-radius:var(--rs);font-size:14px;font-family:inherit;outline:none;transition:border .15s;background:#fafaf9}
+.inp:focus{border-color:var(--red)}
+.err-msg{font-size:12px;color:#c00;margin-top:7px;display:none}
+.btn-red{width:100%;padding:12px;background:var(--red);color:#fff;border:none;border-radius:var(--rs);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:13px;transition:opacity .15s}
+.btn-red:hover{opacity:.9}
+.btn-red:disabled{background:#ccc;cursor:default;opacity:1}
+.lbox-note{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.6}
+
+/* ═══════════════ TOPBAR ═══════════════ */
+.topbar{background:var(--ink);padding:11px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:80}
+.tb-brand{display:flex;align-items:center;gap:7px}
+.tb-dot{width:16px;height:16px;background:var(--red);border-radius:50%}
+.tb-name{font-size:13px;font-weight:600;color:#fff}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-user{font-size:12px;color:rgba(255,255,255,.45);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-badge{background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* ═══════════════ LAYOUT MAIN E PASSPORT ═══════════════ */
+.trail-wrap{padding:0 16px;max-width:850px;margin:0 auto}
+
+.passport-section{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px 18px;margin-top:14px;margin-bottom:10px}
+.pp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.pp-title{font-size:14px;font-weight:700}
+.pp-score{background:var(--red-pale);color:var(--red);font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px}
+.stamps-g{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:12px}
+.stamp-item{border:1.5px solid var(--border);border-radius:10px;padding:9px 4px;text-align:center;transition:all .15s}
+.stamp-item.done{border-color:var(--green);background:var(--green-pale)}
+.stamp-ico{font-size:18px;margin-bottom:3px;display:block}
+.stamp-lbl{font-size:9px;color:var(--muted);line-height:1.3}
+.stamp-item.done .stamp-lbl{color:var(--green);font-weight:700}
+.prog-row{display:flex;align-items:center;gap:8px}
+.prog-bar{flex:1;height:6px;background:var(--border);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:4px;transition:width .4s}
+.prog-txt{font-size:11px;color:var(--muted);flex-shrink:0}
+.prize-banner{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px solid #fcd34d;border-radius:var(--r);padding:16px 18px;text-align:center;margin-top:10px;display:none}
+.prize-banner.on{display:block}
+
+/* TABS */
+.tabs{background:var(--surface);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;position:sticky;top:42px;z-index:70}
+.tab{padding:11px 16px;font-size:12px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:all .15s}
+.tab.on{color:var(--red);border-bottom-color:var(--red)}
+.tab-sections>div{display:none}
+.tab-sections>div.on{display:block}
+.tab-content{padding:14px 0 40px}
+
+/* MODAL CENTRALIZADO */
+.modal-bg{position:fixed;inset:0;background:rgba(28,28,30,.55);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px);padding:16px}
+.modal-bg.on{display:flex}
+.modal{background:var(--surface);border-radius:22px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.modal-head{padding:16px 20px 14px;display:flex;justify-content:space-between;align-items:flex-start;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);z-index:1}
+.modal-x{width:32px;height:32px;border-radius:50%;background:#f5f4f0;border:none;cursor:pointer;font-size:16px;font-weight:bold;color:var(--ink-2);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.modal-x:hover{background:#e8e5de}
+.modal-body{padding:16px 20px 32px}
+
+/* QUIZ E DESAFIO EDUCATIVO */
+.sabia-box { margin-bottom: 20px; }
+.sabia-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--amber); margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+.sabia-question { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 16px; line-height: 1.4; }
+.quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+.qopt { border: 1.5px solid var(--border-s); border-radius: var(--rs); padding: 12px 14px; cursor: pointer; font-size: 13px; font-weight: 600; transition: all .2s; background: #fff; color: var(--ink); }
+.qopt:hover { border-color: var(--red-soft); background: var(--red-pale); }
+.qopt.correct { border-color: var(--green); background: var(--green-pale); color: var(--green); }
+.qopt.wrong.selected { border-color: #c0392b; background: #ffecec; color: #c0392b; }
+
+/* NOVA ÁREA DE LINK ANIMADA */
+.link-area { margin-top: 16px; display: none; animation: fadeIn .4s ease; padding-top: 16px; border-top: 1px dashed var(--border); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.coll-btn{width:100%;padding:14px;background:var(--green);color:#fff;border:none;border-radius:var(--rs);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;transition:opacity .15s}
+.coll-btn.ready { background: var(--green); animation: pulseGreen 1.5s infinite; }
+.coll-btn:hover{opacity:.88}
+.coll-btn:disabled{background:#e8e5de;color:#94a3b8;cursor:not-allowed;opacity:1; animation:none;}
+
+@keyframes pulseGreen {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+}
+
+/* ═══════════════════════════════════════════════
+   TRILHA MAPA (ZIGUE-ZAGUE S-SHAPE)
+═══════════════════════════════════════════════ */
+.trail-journey {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px 10px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  border: 1px solid var(--border);
+  margin-top: 14px;
+}
+
+/* Linha Flexível */
+.t-row {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+}
+
+/* Inversão Visual para o Zigue-Zague */
+.t-row.reverse { flex-direction: row-reverse; }
+
+/* LINHA HORIZONTAL CONTÍNUA DO CAMINHO */
+.t-row::before {
+  content: ''; position: absolute; top: 50%; left: 12%; right: 12%; height: 6px;
+  background: #e2e8f0; transform: translateY(-50%); z-index: 0; border-radius: 4px;
+}
+
+/* LINHA VERTICAL DESCENDO PELA DIREITA */
+.t-row.right-connect::after {
+  content: ''; position: absolute; top: 50%; right: 12%; width: 6px; height: calc(100% + 36px);
+  background: #e2e8f0; z-index: 0; border-radius: 0 6px 6px 0;
+}
+
+/* LINHA VERTICAL DESCENDO PELA ESQUERDA */
+.t-row.left-connect::after {
+  content: ''; position: absolute; top: 50%; left: 12%; width: 6px; height: calc(100% + 36px);
+  background: #e2e8f0; z-index: 0; border-radius: 6px 0 0 6px;
+}
+
+/* Contêiner de cada Card */
+.t-item { position: relative; z-index: 2; flex: 1; display: flex; justify-content: center; }
+
+/* O CARD EM SI */
+.tc {
+  width: 82px;
+  min-height: 106px;
+  background: #fff;
+  border: 3px solid #e2e8f0;
+  border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: 20px 4px 8px;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+/* Número da Estação */
+.tc-num {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  width: 28px; height: 28px; background: #e2e8f0; color: #64748b;
+  border-radius: 50%; font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  border: 3px solid #fff; transition: all 0.3s;
+}
+
+/* Textos do Card */
+.tc-ben { font-size: 11px; font-weight: 700; color: #64748b; line-height: 1.2; margin-bottom: 4px; }
+.tc-sup { font-size: 10px; font-weight: 600; color: #94a3b8; line-height: 1.1; }
+
+/* ESTADOS DA TRILHA */
+.tc.tc-locked { background: #f8fafc; border-color: #e2e8f0; cursor: not-allowed; filter: grayscale(1) opacity(0.5); }
+.tc.tc-locked .tc-num { background: #cbd5e1; color: #fff; }
+
+.tc.tc-unlocked { border-color: var(--blue); background: #fff; cursor: pointer; transform: translateY(-4px) scale(1.05); box-shadow: 0 8px 24px rgba(59, 130, 246, 0.2); }
+.tc.tc-unlocked .tc-num { background: var(--blue); color: #fff; box-shadow: 0 0 0 4px var(--blue-pale); animation: pulseBlue 1.5s infinite; }
+.tc.tc-unlocked .tc-ben { color: var(--ink); }
+.tc.tc-unlocked .tc-sup { color: var(--blue); }
+
+@keyframes pulseBlue { 0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.3); } 50% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); } }
+
+.tc.tc-done { border-color: var(--green); background: var(--green-pale); cursor: pointer; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1); }
+.tc.tc-done .tc-num { background: var(--green); color: #fff; border-color: var(--green-pale); }
+.tc.tc-done .tc-ben { color: var(--green); }
+.tc.tc-done .tc-sup { color: var(--green); opacity: 0.8; }
+.tc.tc-done::after {
+  content: '✓'; position: absolute; bottom: -8px; right: -6px; background: var(--green); color: #fff;
+  width: 24px; height: 24px; border-radius: 50%; font-size: 13px; font-weight: bold;
+  display: flex; align-items: center; justify-content: center; border: 2px solid #fff;
+}
+
+/* Bandeira de Chegada do Vale Bonus (Última Linha) */
+.s-end-flag {
+  position: absolute; right: 8%; bottom: -50px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 28px;
+}
+.s-end-flag span {
+  font-size: 11px; font-weight: 800; color: var(--amber); background: var(--amber-pale);
+  padding: 3px 8px; border-radius: 8px; margin-top: 2px; text-transform: uppercase;
+}
+
+@media(max-width: 420px) {
+  .tc { width: 72px; padding: 16px 2px 8px; }
+  .tc-ben { font-size: 10px; }
+  .tc-sup { font-size: 9px; }
+}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.2);transition:opacity .3s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="s-login" class="screen on">
+  <div class="lbox">
+    <div class="lbox-mark"><div class="lbox-dot"></div><div class="lbox-brand">iFood People · Benefícios 2026</div></div>
+    <h2>Bem-vindo à<br><em>Feira Online</em> 🎪</h2>
+    <p>Entre com seu e-mail corporativo para explorar as arenas, coletar stamps e participar dos sorteios.</p>
+    <div class="lbl-f">E-mail corporativo</div>
+    <input class="inp" id="em" type="email" placeholder="seunome@ifood.com.br" autocomplete="email">
+    <div class="err-msg" id="err">E-mail não encontrado. Verifique e tente novamente.</div>
+    <button class="btn-red" id="lbtn" onclick="doLogin()">Entrar na feira →</button>
+    <p class="lbox-note">16 de junho · 09h–18h · Apenas colaboradores ativos</p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="s-main" class="screen">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-brand"><div class="tb-dot"></div><span class="tb-name">Feira de Benefícios 2026</span></div>
+    <div class="tb-right"><span class="tb-user" id="tb-u"></span><span class="tb-badge" id="tb-b">0/16</span></div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab on" onclick="showTab('trail')">🏟️ Trilha da Feira</div>
+    <div class="tab" onclick="showTab('passport')">🎫 Passport</div>
+  </div>
+
+  <div class="trail-wrap">
+    <div class="tab-sections">
+
+      <!-- TRILHA MAPA ZIGUE-ZAGUE -->
+      <div id="tab-trail" class="on tab-content" style="padding:0;">
+        <div class="trail-journey">
+
+          <!-- LINHA 1 (1 a 4) - Esquerda para Direita -->
+          <div class="t-row right-connect">
+            <div class="t-item"><div class="tc tc-unlocked" id="mc-saudeDia" onclick="handleMcClick('saudeDia')"><div class="tc-num">1</div><div class="tc-ben">Sua Saúde</div><div class="tc-sup">iDoc</div></div></div>
+            <div class="t-item"><div class="tc tc-locked" id="mc-wellhub" onclick="handleMcClick('wellhub')"><div class="tc-num">2</div><div class="tc-ben">Academia</div><div class="tc-sup">Wellhub</div></div></div>
+            <div class="t-item"><div class="tc tc-locked" id="mc-vidalink" onclick="handleMcClick('vidalink')"><div class="tc-num">3</div><div class="tc-ben">Remédios</div><div class="tc-sup">Vida Link</div></div></div>
+            <div class="t-item"><div class="tc tc-locked" id="mc-bradesco" onclick="handleMcClick('bradesco')"><div class="tc-num">4</div><div class="tc-ben">Saúde</div><div class="tc-sup">Bradesco</div></div></div>
+          </div>
+
+          <!-- LINHA 2 (5 a 8) - Direita para Esquerda (Reverse visual) -->
+          <div class="t-row left-connect reverse">
+            <!-- Ordem real do array invertida visualmente: 5, 6, 7, 8 -->
+            <div class="t-item"><div class="tc tc-locked" id="mc-odonto" onclick="handleMcClick('odonto')"><div class="tc-num">5</div><div class="tc-ben">Odonto</div><div class="tc-sup">Bradesco</div></div></div>
+            <div class="t-item"><div class="tc tc-locked" id="mc-sesc" onclick="handleMcClick('sesc')"><div class="tc-num">6</div><div class="tc-ben">Lazer</div><div class="tc-sup">SESC</div></div></div>
+            <div class="t-item"><div class="tc tc-locked" id="mc-zurich" onclick="handleMcClick('zurich')"><div class="tc-num">7</div><div class="tc-ben">Seguro</div><div class="tc-sup">Zurich</div></div></div>
+            <div class="t-item"><div class="tc tc-locked" id="mc-stay" onclick="handleMcClick('stay')"><div class="tc-num">8</div><div class="tc-ben">Previdência</div><div class="tc-sup">Stay</div></div></div>
+          </div>
+
+          <!-- LINHA 3 (9 a 12) - Esquerda para Direita -->
+          <div class="t-row right-connect">
+            <div class="t-item"><div class="tc tc-locked" id="mc-unimed" onclick="handleMcClick('unimed')"><div class="tc-num">9</div><div class="tc-ben">Saúde</div><div class="tc-sup">Unimed</div></div></div>
+            <div class="t-item"><div class="tc tc-locked" id="mc-meuPet" onclick="handleMcClick('meuPet')"><div class="tc-num">10</div><div class="tc-ben">Plano Pet</div><div class="tc-sup">Meu Pet</div></div></div>
+            <div class="t-item"><div class="tc tc-locked" id="mc-avus" onclick="handleMcClick('avus')"><div class="tc-num">11</div><div class="tc-ben">Pais & Avós</div><div class="tc-sup">Avus</div></div></div>
+            <div class="t-item"><div class="tc tc-locked" id="mc-newVallue" onclick="handleMcClick('newVallue')"><div class="tc-num">12</div><div class="tc-ben">Vantagens</div><div class="tc-sup">New Value</div></div></div>
+          </div>
+
+          <!-- LINHA 4 (13 a 16) - Direita para Esquerda (Reverse visual) -->
+          <div class="t-row reverse"> 
+            <div class="t-item"><div class="tc tc-locked" id="mc-leggal" onclick="handleMcClick('leggal')"><div class="tc-num">13</div><div class="tc-ben">Jurídico</div><div class="tc-sup">Leggal</div></div></div>
+            <div class="t-item"><div class="tc tc-locked" id="mc-duvidasGerais" onclick="handleMcClick('duvidasGerais')"><div class="tc-num">14</div><div class="tc-ben">Dúvidas</div><div class="tc-sup">Suporte</div></div></div>
+            <div class="t-item"><div class="tc tc-locked" id="mc-ifoodBen" onclick="handleMcClick('ifoodBen')"><div class="tc-num">15</div><div class="tc-ben">Benefícios</div><div class="tc-sup">iFood</div></div></div>
+            <!-- O último card! A bandeira fica com ele -->
+            <div class="t-item" style="position:relative;">
+                <div class="tc tc-locked" id="mc-valeBonus" onclick="handleMcClick('valeBonus')"><div class="tc-num">16</div><div class="tc-ben">Vale Bônus</div><div class="tc-sup">Recompensa</div></div>
+                <div class="s-end-flag">🏆<span>Fim!</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PASSPORT -->
+      <div id="tab-passport" class="tab-content">
+        <div class="passport-section">
+          <div class="pp-top"><div class="pp-title">🎫 Meu Passport</div><div class="pp-score" id="pp-sc">0 de 16</div></div>
+          <div class="stamps-g" id="stamps-g"></div>
+          <div class="prog-row"><div class="prog-bar"><div class="prog-fill" id="prog-f" style="width:0%"></div></div><span class="prog-txt" id="prog-t">0%</span></div>
+        </div>
+        <div class="prize-banner" id="prize-b">
+          <div style="font-size:28px;margin-bottom:6px">🏆</div>
+          <div style="font-size:15px;font-weight:700;color:#92400e">Trilha completa!</div>
+          <div style="font-size:13px;color:#78350f;margin-top:4px">Você está no sorteio do prêmio âncora. Resultado às 17h!</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CENTRALIZADO -->
+<div class="modal-bg" id="mbg" onclick="closeMBg(event)">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <div><div id="m-tag"></div><div id="m-title" style="font-size:18px;font-weight:800;margin-top:4px;color:var(--ink)"></div></div>
+      <button class="modal-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// ═══════════════════════════════════════════════
+// PATH / UNLOCK SYSTEM
+// ═══════════════════════════════════════════════
+const PATH_ORDER = ['saudeDia', 'wellhub', 'vidalink', 'bradesco', 'odonto', 'sesc', 'zurich', 'stay', 'unimed', 'meuPet', 'avus', 'newVallue', 'leggal', 'duvidasGerais', 'ifoodBen', 'valeBonus'];
+
+function isUnlocked(id) {
+  const idx = PATH_ORDER.indexOf(id);
+  if (idx <= 0) return true;
+  return collected.has(PATH_ORDER[idx - 1]);
+}
+
+function handleMcClick(id) {
+  if (!isUnlocked(id)) {
+    const prev = PATH_ORDER[PATH_ORDER.indexOf(id) - 1];
+    const ps = ALL_STANDS.find(x=>x.id===prev);
+    toast('🔒 Coleta obrigatória em "' + (ps?ps.name:prev) + '" primeiro!');
+    return;
+  }
+  openStand(id);
+}
+
+function updateLocks() {
+  PATH_ORDER.forEach(id => {
+    const mc = document.getElementById('mc-' + id);
+    if (!mc) return;
+    mc.classList.remove('tc-locked','tc-done','tc-unlocked');
+    if (collected.has(id)) mc.classList.add('tc-done');
+    else if (isUnlocked(id)) mc.classList.add('tc-unlocked');
+    else mc.classList.add('tc-locked');
+  });
+}
+
+// ═══════════════════════════════════════════════
+// DATA COM AS PERGUNTAS SOLICITADAS
+// ═══════════════════════════════════════════════
+const ALL_STANDS = [
+  { id: 'saudeDia', name: 'Sua Saúde em Dia', icon: '❤️', tagLabel: 'Saúde', tagC: 'red',
+    link: 'https://app.beneficiovisao.com.br/pre-convite?companyId=6a2c25669e35043074283f58', linkLabel: 'Faça seu exame de vista agora, aproveite',
+    sabia: {
+      q: 'Você sabe tudo o que o iDoc oferece?',
+      opts: [
+        'Apenas pronto atendimento virtual e telemedicina',
+        'Programas de saúde, acompanhamento nutricional, Ifamily, odonto móvel, plataforma de psicologia, pronto atendimento virtual, psicólogos, telemedicina, vacina da gripe',
+        'Apenas acompanhamento nutricional e programas de saúde'
+      ], c: 1
+    }
+  },
+  { id: 'wellhub', name: 'Wellhub', icon: '💪', tagLabel: 'Bem-estar', tagC: 'blue',
+    link: 'https://gympass.typeform.com/to/oxeoMqbq', linkLabel: 'Acessar Wellhub',
+    sabia: {
+      q: 'Wellhub é muito mais que apenas um plano de academia. O que mais oferece?',
+      opts: [
+        'Atividade física, mindfulness, nutrição e qualidade do sono',
+        'Acesso a somente academias, mais nada',
+        'Descontos em suplementos e roupas esportivas'
+      ], c: 0
+    }
+  },
+  { id: 'vidalink', name: 'Vida Link', icon: '💊', tagLabel: 'Medicamentos', tagC: 'amber',
+    link: 'https://vidalink-no-ifood-online.lovable.app/jornada', linkLabel: 'Acessar jornada Vida Link',
+    sabia: {
+      q: 'Você já usou e sabe qual o teto de desconto mensal e o percentual de descontos em medicamentos para foodlovers?',
+      opts: [
+        'Teto 100 reais / % de desconto = 30%',
+        'Teto 200 reais / % de desconto = 50%',
+        'Sem teto / % de desconto = 10%'
+      ], c: 1
+    }
+  },
+  { id: 'bradesco', name: 'Bradesco Saúde', icon: '🏥', tagLabel: 'Saúde', tagC: 'red',
+    sabia: {
+      q: 'Você sabia que tem um plano, que não tem desconto de coparticipação para consultas, exames simples e internação?',
+      opts: ['Nacional', 'Premium', 'Efetivo'], c: 2
+    }
+  },
+  { id: 'odonto', name: 'Bradesco Odonto', icon: '🦷', tagLabel: 'Odonto', tagC: 'purple',
+    sabia: {
+      q: 'Você sabe que dia da semana o odonto móvel está disponível para atendimentos no escritório de Osasco?',
+      opts: ['Segunda-feira', 'Terça-feira', 'Sexta-feira'], c: 1
+    }
+  },
+  { id: 'sesc', name: 'SESC', icon: '🎭', tagLabel: 'Cultura & Lazer', tagC: 'purple',
+    sabia: {
+      q: 'Você sabe em quais estados brasileiros o SESC está presente?',
+      opts: ['Apenas em São Paulo e Rio de Janeiro', 'Apenas nas capitais', 'Todos'], c: 2
+    }
+  },
+  { id: 'zurich', name: 'Zurich', icon: '🛡️', tagLabel: 'Seguro de Vida', tagC: 'blue',
+    sabia: {
+      q: 'Já sabe qual a nova cobertura do seguro Zurich?',
+      opts: ['Seguro viagem internacional', 'Cobertura funeral para pais', 'Reembolso de despesas pet'], c: 1
+    }
+  },
+  { id: 'stay', name: 'Stay', icon: '📈', tagLabel: 'Financeiro', tagC: 'green',
+    link: 'https://calculadora-dos-sonhos.lovable.app/', linkLabel: 'Acessar Calculadora dos Sonhos',
+    sabia: {
+      q: 'A previdência é um benefício novo, você sabe quais as principais vantagens?',
+      opts: [
+        'Previdência privada com cashback, sessões de consultoria financeira e trilha educativa',
+        'Apenas rendimento fixo mensal',
+        'Empréstimo com taxas reduzidas'
+      ], c: 0
+    }
+  },
+  { id: 'unimed', name: 'Unimed', icon: '🩺', tagLabel: 'Saúde', tagC: 'green',
+    link: 'https://script.google.com/a/macros/ifood.com.br/s/AKfycbwFw3Hkg-oEOJQKuGHxcElIz4kV_e48PZSMYY2VCddMrvZsgXJuWPEDCh8nJ2n_uIhy/exec', linkLabel: 'Vem comparar os planos',
+    sabia: {
+      q: 'Você sabe quantos hospitais tem na rede Unimed na cidade de São Paulo?',
+      opts: ['Apenas 5 hospitais', 'Aproximadamente 20 hospitais', 'Não possui cobertura em São Paulo'], c: 1
+    }
+  },
+  { id: 'meuPet', name: 'Meu Pet Club', icon: '🐾', tagLabel: 'Pet', tagC: 'amber',
+    link: 'https://docs.google.com/forms/d/e/1FAIpQLSeVMw3SbgHwz31Li-W5WKr0yCv7Uq-BTHBIi7_PKAXjh4oPIg/viewform', linkLabel: 'Acessar Meu Pet Club',
+    sabia: {
+      q: 'Você sabia que agora seu pet tem um serviço gratuito. Sabe qual serviço?',
+      opts: ['Banho e tosa mensal', 'Vacinação em domicílio', 'Telemedicina'], c: 2
+    }
+  },
+  { id: 'avus', name: 'Avus', icon: '🏪', tagLabel: 'Assistência', tagC: 'green',
+    link: 'https://forms.office.com/pages/responsepage.aspx?id=bLZt8dPk7UuyMsNb-BCBgjAiqAGMjklGqIOx1o5MrLdUOFJUR0xEUkhESVQ1MVQwSEJXV1E4Wkg3Ni4u&origin=QRCode&route=shorturl', linkLabel: 'Acessar formulário Avus',
+    sabia: {
+      q: 'A Assistência para Pais e Avós tem plano individual e familiar. Quantas pessoas você pode colocar no plano familiar?',
+      opts: ['2 pessoas', '4 pessoas', '6 pessoas'], c: 1
+    }
+  },
+  { id: 'newVallue', name: 'New Value', icon: '🏷️', tagLabel: 'Vantagens', tagC: 'amber',
+    sabia: {
+      q: 'Foodlover tem desconto exclusivo no clube de vantagens. Você sabe como usar?',
+      opts: [
+        'Solicitar o cupom via chamado no RH',
+        'Mostrar o crachá do iFood nas lojas físicas',
+        'É só baixar o app da New Value, cadastrar e utilizar os cupons de descontos'
+      ], c: 2
+    }
+  },
+  { id: 'leggal', name: 'Leggal', icon: '⚖️', tagLabel: 'Jurídico', tagC: 'purple',
+    sabia: {
+      q: 'Foodlover pode tirar dúvidas de forma gratuita sobre:',
+      opts: [
+        'Endividamento, Direito Familiar, Adoção, Divórcio',
+        'Apenas questões trabalhistas',
+        'Apenas contratos de aluguel e compra de imóveis'
+      ], c: 0
+    }
+  },
+  { id: 'duvidasGerais', name: 'Dúvidas Gerais', icon: '❓', tagLabel: 'Suporte', tagC: 'blue',
+    sabia: {
+      q: 'Você sabe que dia termina a eleição geral de benefícios?',
+      opts: ['15/06', '22/06', '30/06'], c: 1
+    }
+  },
+  { id: 'ifoodBen', name: 'iFood Benefícios', icon: '💳', tagLabel: 'Multibenefícios', tagC: 'red',
+    sabia: {
+      q: 'Qual o melhor Multibenefícios do Brasil?',
+      opts: ['iFood Benefícios', 'iFood Benefícios', 'iFood Benefícios'], c: 'all'
+    }
+  },
+  { id: 'valeBonus', name: 'Vale Bônus', icon: '🎁', tagLabel: 'Recompensa', tagC: 'amber',
+    sabia: {
+      q: 'Como você pode utilizar o seu Vale Bônus?',
+      opts: [
+        'Trocando por créditos para usar em diversas lojas e parceiros.',
+        'Transferindo para a conta corrente.',
+        'Sacando em dinheiro no caixa eletrônico.'
+      ], c: 0
+    }
+  }
+];
+
+// ═══════════════════════════════════════════════
+// STATE E QUIZ
+// ═══════════════════════════════════════════════
+let USER = null;
+let collected = new Set();
+let questions = [];
+
+// NOVAS VARIÁVEIS DE ARQUITETURA
+let firstAnswers = {}; // Armazena a primeira resposta: { 'id': { idx: 1, correct: true } }
+let visitedLinks = {}; // Armazena se o link foi visitado
+
+document.getElementById('em').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+function doLogin() {
+  const email = document.getElementById('em').value.trim().toLowerCase();
+  const err = document.getElementById('err');
+  err.style.display = 'none';
+  if (!email || !email.includes('@')) { err.textContent='Digite um e-mail válido.'; err.style.display='block'; return; }
+  
+  // Forçando login pra qualquer e-mail
+  USER = { email, nome: email.split('@')[0], dept:'Geral', local:'BR', nivel:'Colaborador', area:'' };
+  const saved = localStorage.getItem('feira26_'+email);
+  if (saved) { 
+    try { 
+      const d=JSON.parse(saved); 
+      collected=new Set(d.c||[]); 
+      firstAnswers=d.fa||{}; 
+      visitedLinks=d.vl||{}; 
+    } catch(e){} 
+  }
+  initMain();
+  document.getElementById('s-login').classList.remove('on');
+  document.getElementById('s-main').classList.add('on');
+}
+
+function initMain() {
+  document.getElementById('tb-u').textContent = USER.nome;
+  buildStampsGrid();
+  updateStampsAndProgress();
+}
+
+function openStand(id) {
+  const s = ALL_STANDS.find(x=>x.id===id);
+  currentStand = id;
+  const colors = {red:'#fff5f7',green:'#ecfdf5',blue:'#eff6ff',purple:'#f5f3ff',amber:'#fffbeb'};
+  const tcol = {red:'var(--red)',green:'var(--green)',blue:'var(--blue)',purple:'var(--purple)',amber:'var(--amber)'};
+  
+  const done = collected.has(id);
+  const hasAnswered = !!firstAnswers[id];
+  const userAnsIdx = hasAnswered ? firstAnswers[id].idx : -1;
+  const linkVisitado = visitedLinks[id] || false;
+
+  document.getElementById('m-tag').innerHTML = `<span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:${tcol[s.tagC]};background:${colors[s.tagC]};padding:4px 12px;border-radius:20px">${s.tagLabel}</span>`;
+  document.getElementById('m-title').textContent = s.icon + ' ' + s.name;
+  
+  // ÁREA DE LINK (Agora sempre visível e sem animação de atraso)
+  const linkHtml = s.link 
+    ? `<div class="link-area" id="link-area" style="display:block; animation:none; margin-top:0; padding-top:0; border-top:none; margin-bottom: 16px;">
+         <div style="font-size:12px; font-weight:700; color:var(--ink-2); margin-bottom:8px">Link do parceiro:</div>
+         <button id="link-btn" onclick="markLinkVisited('${s.id}', '${s.link}')" style="display:flex;width:100%;align-items:center;justify-content:center;gap:8px;padding:14px;background:${linkVisitado?'var(--green-pale)':'var(--blue-pale)'};color:${linkVisitado?'var(--green)':'var(--blue)'};border:2px solid ${linkVisitado?'var(--green)':'rgba(59,130,246,.3)'};border-radius:var(--rs);font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .2s">
+           ${linkVisitado ? '✅ Link acessado!' : '🔗 '+s.linkLabel}
+         </button>
+       </div>`
+    : '';
+
+  // TEXTO DE INSTRUÇÃO CLARA
+  const instrucao = s.link 
+    ? '📌 Para liberar o selo, acesse o link do parceiro e responda ao desafio educativo abaixo.'
+    : '📌 Para liberar o selo, responda ao desafio educativo abaixo.';
+
+  // RENDERIZA O QUIZ PRESERVANDO O ESTADO SE JÁ FOI RESPONDIDO
+  const quizHtml = `
+    <div style="font-size:12px; color:#92400e; background:var(--amber-pale); padding: 10px 12px; border-radius: 8px; border: 1px solid #fcd34d; margin-bottom: 16px; font-weight: 600; line-height: 1.4;">
+      ${instrucao}
+    </div>
+    ${linkHtml}
+    <div class="sabia-box">
+      <div class="sabia-label">💡 Desafio Educativo</div>
+      <div class="sabia-question">${s.sabia.q}</div>
+      <div class="quiz-opts" id="q-opts">
+        ${s.sabia.opts.map((opt, i) => {
+          let optClass = 'qopt';
+          let pointer = hasAnswered ? 'pointer-events:none;' : '';
+          
+          if (hasAnswered) {
+             const isThisCorrect = s.sabia.c === 'all' || s.sabia.c === i;
+             const isThisUserAns = userAnsIdx === i;
+             
+             if (isThisCorrect) optClass += ' correct'; // Sempre mostra a correta
+             if (isThisUserAns && !isThisCorrect) optClass += ' wrong selected'; // Marca a errada se foi a que ele escolheu
+          }
+          
+          return `<div class="${optClass}" style="${pointer}" onclick="answerQuiz(${i}, ${s.sabia.c === 'all' ? true : s.sabia.c === i})">${opt}</div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('m-body').innerHTML = `
+    ${!done ? quizHtml : '<div style="margin:20px 0; font-size:16px; color:var(--green); font-weight:700; text-align:center;">🎉 Você já completou este benefício!</div>'}
+    <button class="coll-btn" id="cbtn" disabled onclick="collectStamp()">Responda para avançar</button>`;
+  
+  checkUnlock();
+  document.getElementById('mbg').classList.add('on');
+}
+
+function markLinkVisited(id, url) {
+  visitedLinks[id] = true;
+  saveState();
+  window.open(url, '_blank');
+  
+  const lb = document.getElementById('link-btn');
+  if (lb) {
+    lb.innerHTML = '✅ Link acessado!';
+    lb.style.background = 'var(--green-pale)';
+    lb.style.color = 'var(--green)';
+    lb.style.borderColor = 'var(--green)';
+  }
+  checkUnlock();
+}
+
+function answerQuiz(idx, isCorrect) {
+  if (firstAnswers[currentStand] || collected.has(currentStand)) return;
+  
+  const s = ALL_STANDS.find(x=>x.id===currentStand);
+  const opts = document.querySelectorAll('#q-opts .qopt');
+  
+  // ARQUITETURA DE DADOS: Salvando a primeira resposta do colaborador
+  firstAnswers[currentStand] = { idx: idx, correct: isCorrect, text: s.sabia.opts[idx] };
+  saveState();
+  
+  // FEEDBACK VISUAL EDUCATIVO
+  if (isCorrect) {
+    opts[idx].classList.add('selected', 'correct');
+    toast("Muito bem! É exatamente isso.");
+  } else {
+    opts[idx].classList.add('selected', 'wrong');
+    // Ilumina a resposta correta automaticamente para aprendizado
+    if (s.sabia.c !== 'all') {
+      opts[s.sabia.c].classList.add('correct');
+    } else {
+      opts.forEach(o => o.classList.add('correct'));
+    }
+    toast("Quase! Marcamos a resposta certa para você aprender.");
+  }
+
+  // Trava botões para não clicar de novo
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  
+  checkUnlock();
+}
+
+function checkUnlock() {
+  const btn = document.getElementById('cbtn');
+  if (!btn) return;
+  const s = ALL_STANDS.find(x=>x.id===currentStand);
+  const done = collected.has(currentStand);
+  
+  const quizCompleted = !!firstAnswers[currentStand];
+  const linkCompleted = s.link ? !!visitedLinks[currentStand] : true;
+  
+  if (done) {
+    btn.disabled = true;
+    btn.textContent = '✓ Selo Coletado';
+    btn.classList.remove('ready');
+  } else if (quizCompleted && linkCompleted) {
+    btn.disabled = false;
+    btn.textContent = '✅ Coletar Selo';
+    btn.classList.add('ready');
+  } else {
+    btn.disabled = true;
+    if (!quizCompleted) btn.textContent = 'Responda à pergunta para avançar';
+    else if (!linkCompleted) btn.textContent = 'Acesse o link do parceiro para liberar';
+    btn.classList.remove('ready');
+  }
+}
+
+function collectStamp() {
+  if (collected.has(currentStand)) return;
+  const s = ALL_STANDS.find(x=>x.id===currentStand);
+  collected.add(currentStand);
+  saveState();
+  updateStampsAndProgress();
+  toast('Selo '+s.icon+' coletado!');
+  checkUnlock();
+  setTimeout(closeModal, 800);
+}
+
+// ═══════════════════════════════════════════════
+// PASSPORT + PROGRESS
+// ═══════════════════════════════════════════════
+function buildStampsGrid() {
+  const g = document.getElementById('stamps-g');
+  g.innerHTML = ALL_STANDS.map(s=>`
+    <div class="stamp-item ${collected.has(s.id)?'done':''}" id="st-${s.id}">
+      <span class="stamp-ico">${s.icon}</span>
+      <div class="stamp-lbl">${s.name.split(' ')[0]}</div>
+    </div>`).join('');
+}
+
+function updateStampsAndProgress() {
+  const total = PATH_ORDER.length;
+  const n = collected.size;
+  const pct = Math.round(n/total*100);
+  
+  document.getElementById('pp-sc').textContent = n+' de '+total;
+  document.getElementById('prog-f').style.width = pct+'%';
+  document.getElementById('prog-t').textContent = pct+'%';
+  document.getElementById('tb-b').textContent = n+'/'+total;
+  
+  if (n===total) document.getElementById('prize-b').classList.add('on');
+  
+  ALL_STANDS.forEach(s => {
+    const el = document.getElementById('st-'+s.id);
+    if (el) el.className='stamp-item'+(collected.has(s.id)?' done':'');
+  });
+  
+  updateLocks();
+}
+
+function showTab(t) {
+  document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('on',['trail','passport'][i]===t));
+  document.querySelectorAll('.tab-sections>div').forEach(el=>el.classList.remove('on'));
+  document.getElementById('tab-'+t).classList.add('on');
+}
+
+function closeMBg(e){if(e.target===document.getElementById('mbg'))closeModal();}
+function closeModal(){document.getElementById('mbg').classList.remove('on');}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),2500);
+}
+
+function saveState(){
+  if(!USER)return;
+  localStorage.setItem('feira26_'+USER.email,JSON.stringify({c:[...collected], fa:firstAnswers, vl:visitedLinks, q:questions}));
+}
+</script>
+</body>
+</html>
